@@ -1,0 +1,9 @@
+# Placeholder dependency manifest for the Plan B FastAPI backend.
+# A later implementer will pin versions when filling in the app.
+fastapi
+uvicorn
+psycopg[binary]
+sqlalchemy
+argon2-cffi
+pytest
+httpx
