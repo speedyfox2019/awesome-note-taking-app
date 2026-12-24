@@ -1,4 +1,5 @@
-# Placeholder application entry.
-# Later: create the FastAPI app, configure CORS, run migrations, run admin
-# bootstrap, and mount resource routers. No RPC action routes.
-# This file does not start a working FastAPI app.
+"""Application entry placeholder.
+
+REST routes, CORS, and admin bootstrap are not implemented in this phase.
+Container startup currently uses `python -m app.runtime`.
+"""

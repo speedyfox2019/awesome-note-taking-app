@@ -1,11 +1,10 @@
-# Plan B scaffold for the shared note-taking app.
-# This file defines the Compose layout from the spec. The product is not
-# implemented yet, so `docker compose up` is not expected to serve the app.
+# Plan B backend is limited in this phase to ORM, schema setup, and pytest.
+# REST routes, the React app, and full-stack health are not implemented yet.
 #
-# Services: db, backend, frontend.
-# Volume: pgdata.
-# Ports: backend 8000:8000, frontend 3000:80. Postgres 5432 stays unpublished.
-# Healthchecks and depends_on follow spec section 11.
+# Start database and backend:
+#   docker compose up db backend
+# Run tests:
+#   docker compose exec backend pytest
 
 services:
   db:
@@ -18,7 +17,6 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      # Placeholder matching the spec: pg_isready against the configured user and database.
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
@@ -32,6 +30,7 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: ${DATABASE_URL}
+      TEST_DATABASE_URL: ${TEST_DATABASE_URL}
       SESSION_TTL_HOURS: ${SESSION_TTL_HOURS}
       BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD}
@@ -41,9 +40,8 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      # Placeholder matching the spec: GET /api/health once the FastAPI app exists.
-      # The scaffold does not implement that endpoint yet.
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      # Current phase: backend is healthy when Postgres answers. /api/health is not implemented yet.
+      test: ["CMD", "python", "-c", "from app.db import ping; ping()"]
       interval: 5s
       timeout: 5s
       retries: 12
@@ -60,8 +58,6 @@ services:
       backend:
         condition: service_healthy
     healthcheck:
-      # Placeholder matching the spec: HTTP GET of / on container port 80
-      # once the static React server exists.
       test: ["CMD", "wget", "-qO-", "http://localhost/"]
       interval: 5s
       timeout: 5s

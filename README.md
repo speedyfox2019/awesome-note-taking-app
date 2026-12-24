@@ -1,24 +1,34 @@
-# Shared note-taking app (Plan B scaffold)
+# Shared note-taking app (Plan B)
 
-This folder is a **scaffold only**. It is Plan B: optimistic concurrency with a per-note version, `If-Match`, conflict detection, and refresh. The working FastAPI app, React app, and pytest suite are not implemented here.
+This build is Plan B. The current implementation covers the SQLAlchemy models, database access, startup schema creation, and pytest coverage for those pieces. REST routes, auth flows, sharing rules, and the React app are not implemented yet.
 
-## Start (after implementation)
+## Start the database and backend
 
-The documented start command will be, from this folder:
+From this folder, copy the sample environment if needed:
 
 ```text
-docker compose up
+cp .env.example .env
 ```
 
-That command is intended to bring up `db`, `backend`, and `frontend`. This scaffold does not claim that `docker compose up` already runs the product.
+Then start Postgres and the backend:
 
-## Tests (after implementation)
+```text
+docker compose up db backend
+```
 
-Backend tests will run separately from start, after the stack is up:
+The backend waits for Postgres, creates the Plan B schema on the application database, and stays running. It does not serve the REST API yet. Full `docker compose up` is the eventual start command for `db`, `backend`, and `frontend`; the frontend image is still a scaffold.
+
+## Tests
+
+Tests use a separate Postgres database named `notes_test`. They do not read or write the application database `notes`.
+
+After `db` and `backend` are up:
 
 ```text
 docker compose exec backend pytest
 ```
+
+`docker compose up` does not run pytest.
 
 ## Planned URLs
 
@@ -29,4 +39,4 @@ docker compose exec backend pytest
 
 ## Bootstrap admin
 
-The first admin will be created from `BOOTSTRAP_ADMIN_USERNAME` and `BOOTSTRAP_ADMIN_PASSWORD`. Copy `.env.example` to `.env` and set placeholder values before a later implementation is started. Do not put real secrets in source files.
+The first admin will later be created from `BOOTSTRAP_ADMIN_USERNAME` and `BOOTSTRAP_ADMIN_PASSWORD`. Take the password from `.env`, not from source code.
