@@ -1,6 +1,6 @@
 # Shared note-taking app (Plan B)
 
-This build is Plan B. The current implementation covers the SQLAlchemy models, database access, startup schema creation, and pytest coverage for those pieces. REST routes, auth flows, sharing rules, and the React app are not implemented yet.
+This build is Plan B. The backend implements the formal REST API, sessions, authorization, users, groups, memberships, notes with version checks, shares, bootstrap admin, and pytest coverage. The React frontend is still a scaffold.
 
 ## Start the database and backend
 
@@ -16,7 +16,7 @@ Then start Postgres and the backend:
 docker compose up db backend
 ```
 
-The backend waits for Postgres, creates the Plan B schema on the application database, and stays running. It does not serve the REST API yet. Full `docker compose up` is the eventual start command for `db`, `backend`, and `frontend`; the frontend image is still a scaffold.
+The backend waits for Postgres, creates the Plan B schema, bootstraps the first admin when needed, and serves the API on port 8000. Full `docker compose up` remains the eventual start command for `db`, `backend`, and `frontend`; the frontend image is not implemented yet.
 
 ## Tests
 
@@ -30,13 +30,13 @@ docker compose exec backend pytest
 
 `docker compose up` does not run pytest.
 
-## Planned URLs
+## URLs
 
-- `http://localhost:3000/login` — React login page
-- `http://localhost:3000/` — React main notes page
-- `http://localhost:3000/admin` — React admin page
 - `http://localhost:8000/api/health` — backend health
+- `http://localhost:3000/login` — React login page, after the frontend is implemented
+- `http://localhost:3000/` — React main notes page, after the frontend is implemented
+- `http://localhost:3000/admin` — React admin page, after the frontend is implemented
 
 ## Bootstrap admin
 
-The first admin will later be created from `BOOTSTRAP_ADMIN_USERNAME` and `BOOTSTRAP_ADMIN_PASSWORD`. Take the password from `.env`, not from source code.
+On an empty database the backend creates the first admin from `BOOTSTRAP_ADMIN_USERNAME` and `BOOTSTRAP_ADMIN_PASSWORD`. Take the password from `.env`, not from source code.

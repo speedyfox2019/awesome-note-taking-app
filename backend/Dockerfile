@@ -13,5 +13,5 @@ ENV PYTHONUNBUFFERED=1
 
 EXPOSE 8000
 
-# Schema setup and idle process. Starting the container does not run pytest.
-CMD ["python", "-m", "app.runtime"]
+# API server. Starting the container does not run pytest.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

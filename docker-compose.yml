@@ -1,5 +1,4 @@
-# Plan B backend is limited in this phase to ORM, schema setup, and pytest.
-# REST routes, the React app, and full-stack health are not implemented yet.
+# Plan B backend REST API. The React frontend is still a scaffold.
 #
 # Start database and backend:
 #   docker compose up db backend
@@ -40,8 +39,7 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      # Current phase: backend is healthy when Postgres answers. /api/health is not implemented yet.
-      test: ["CMD", "python", "-c", "from app.db import ping; ping()"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 5s
       timeout: 5s
       retries: 12

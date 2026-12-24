@@ -1,2 +1,1 @@
-# Placeholder resource routers package.
-# Later routers: health, sessions, users, groups, memberships, notes, shares.
+"""Resource routers for the Plan B REST API."""
