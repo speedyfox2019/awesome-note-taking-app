@@ -1,1 +1,1 @@
-# Plan B backend package placeholder.
+"""Plan B backend package."""
