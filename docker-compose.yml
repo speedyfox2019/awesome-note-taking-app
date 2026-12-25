@@ -1,9 +1,6 @@
-# Plan B backend REST API. The React frontend is still a scaffold.
-#
-# Start database and backend:
-#   docker compose up db backend
-# Run tests:
-#   docker compose exec backend pytest
+# Plan B shared note-taking app.
+# Start: docker compose up
+# Tests: docker compose exec backend pytest
 
 services:
   db:

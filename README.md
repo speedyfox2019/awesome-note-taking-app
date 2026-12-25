@@ -1,8 +1,8 @@
 # Shared note-taking app (Plan B)
 
-This build is Plan B. The backend implements the formal REST API, sessions, authorization, users, groups, memberships, notes with version checks, shares, bootstrap admin, and pytest coverage. The React frontend is still a scaffold.
+This build is Plan B. The backend implements the formal REST API. The React frontend is a test client with login, notes, and admin pages, including Plan B version checks and the conflict panel.
 
-## Start the database and backend
+## Start
 
 From this folder, copy the sample environment if needed:
 
@@ -10,19 +10,19 @@ From this folder, copy the sample environment if needed:
 cp .env.example .env
 ```
 
-Then start Postgres and the backend:
+Then start the three containers:
 
 ```text
-docker compose up db backend
+docker compose up
 ```
 
-The backend waits for Postgres, creates the Plan B schema, bootstraps the first admin when needed, and serves the API on port 8000. Full `docker compose up` remains the eventual start command for `db`, `backend`, and `frontend`; the frontend image is not implemented yet.
+`docker compose up --build` rebuilds images after a code change. `docker compose down` stops the containers. `docker compose down -v` also removes the Postgres volume.
 
 ## Tests
 
 Tests use a separate Postgres database named `notes_test`. They do not read or write the application database `notes`.
 
-After `db` and `backend` are up:
+After the stack is up:
 
 ```text
 docker compose exec backend pytest
@@ -32,10 +32,10 @@ docker compose exec backend pytest
 
 ## URLs
 
+- `http://localhost:3000/login` — React login page
+- `http://localhost:3000/` — React main notes page
+- `http://localhost:3000/admin` — React admin page
 - `http://localhost:8000/api/health` — backend health
-- `http://localhost:3000/login` — React login page, after the frontend is implemented
-- `http://localhost:3000/` — React main notes page, after the frontend is implemented
-- `http://localhost:3000/admin` — React admin page, after the frontend is implemented
 
 ## Bootstrap admin
 

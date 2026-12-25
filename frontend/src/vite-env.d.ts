@@ -1,3 +1,9 @@
-// Placeholder Vite environment types.
-// Later: declare VITE_API_BASE_URL for the React app.
-export {};
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_API_BASE_URL: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
