@@ -1,5 +1,40 @@
 # Shared note-taking app
 
+## Architecture
+
+I'm thinking of a simple app where a user can submit a note, and share that note with another user. When users log in, they will see list of their notes, and notes others have shared with them.
+
+The app has three pieces: a Postgres database, a Python backend that holds all the rules, and a small React frontend for trying it out. The browser talks to the backend, and only the backend talks to the database.
+
+### Why Docker
+
+I used Docker so the way I develop and test this is close to how it would run in "production." Each piece runs in its own container, and the tests run inside that same backend container against the same kind of Postgres database. That cuts down on surprises from differences between machines.
+
+It also makes the project easy to move. Someone else can clone it and start the whole thing with one command, without installing Postgres or the right Python version themselves. And if this ever goes to a production setup that already runs containers, these pieces can slot into it without much rework.
+
+### The Main Endpoints
+
+I named each route after the thing it works on, like a note or a share, and follow the REST conventions: `GET` to read, `POST` to create, `PUT` to replace, and `DELETE` to remove. 
+
+**Listing notes: `GET /api/notes`.** There is one list route with a `scope` option. `scope=owned` is the default and shows the notes you wrote. `scope=shared` shows notes other people have shared with you
+
+**Creating a note: `POST /api/notes`.** Accepts a title and a body. The backend makes you the owner and gives the note its id. New notes start out private, so nothing is shared by accident.
+
+**Opening a note: `GET /api/notes/{note_id}`.** This returns the full note: the text, who owns it, who can see it, and its current version number. 
+
+**Saving a note: `PUT /api/notes/{note_id}`.** Saving sends the whole title and body together. The note is versioned and collision is detected to make sure edits by another user do not get overwritten.
+
+**Sharing: `/api/notes/{note_id}/shares`.** Sharing is kept apart from saving the text so the two because it's distinct operation. 
+
+- `GET /api/notes/{note_id}/shares` shows who has access. Anyone who can read the note can see this list.
+- `PUT /api/notes/{note_id}/shares` replaces the whole list in one go: the people you picked and whether the note is open to the whole company. This matches the sharing panel in the UI, where you tick a few boxes and save once.
+- `PUT /api/notes/{note_id}/shares/{user_id}` shares the note with one person. The address already names both the note and the person, so sending it twice is harmless and doesn't create a duplicate.
+- `DELETE /api/notes/{note_id}/shares/{user_id}` takes one person's access away.
+
+### Authentication
+Auth uses session tokens stored in Postgres. Logging in gives the client a random token, and every later request sends that token back so the backend can look up who the user is.
+
+
 ## TLDR
 
 From this folder:
@@ -25,6 +60,9 @@ docker compose exec backend pytest
 ```
 
 `docker compose up` starts the app. It does not run pytest. `docker compose up --build` rebuilds images after a code change. `docker compose down` stops the containers. `docker compose down -v` also deletes the Postgres volume.
+
+
+
 
 ## Testing with the UI
 
